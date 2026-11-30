@@ -229,7 +229,13 @@ function bind(){
  document.addEventListener('pointerdown',e=>{
   const tool=e.target.closest('[data-palette]');
   if(tool){const t=state.activities.find(a=>a.id===tool.dataset.palette);if(t)beginDrag(e,'palette',t,tool);return}
-  const block=e.target.closest('[data-activity]');if(block)beginDrag(e,'activity',null,block);
+  const block=e.target.closest('[data-activity]');
+  if(block&&e.shiftKey){
+   e.preventDefault();const id=block.dataset.activity,dayId=block.dataset.day,day=activePlan().days.find(d=>d.id===dayId);if(!day)return;
+   if(selected.has(id))selected.delete(id);else{const validIds=new Set(day.activities.map(a=>a.id));for(const oldId of selected)if(!validIds.has(oldId))selected.delete(oldId);selected.add(id)}
+   renderSelection();return;
+  }
+  if(block)beginDrag(e,'activity',null,block);
  });
  window.addEventListener('pointermove',pointerMove);window.addEventListener('pointerup',finishDrag);window.addEventListener('pointercancel',cancelDrag);window.addEventListener('blur',cancelDrag);
  document.addEventListener('keydown',e=>{
@@ -245,8 +251,7 @@ function bind(){
  $('period').onchange=e=>{activePlan().period=e.target.value;save()};
  [['countF','f'],['count12','a12'],['count36','a36']].forEach(([id,key])=>$(id).onchange=e=>{activePlan().counts[key]=e.target.value;save()});
  $('board').addEventListener('click',e=>{const b=e.target.closest('[data-day-action]');if(!b)return;const col=b.closest('[data-day]');if(b.dataset.dayAction==='copy')copyDay(col.dataset.day);if(b.dataset.dayAction==='remove')removeDay(col.dataset.day)});
- $('board').addEventListener('click',e=>{if(e.target.closest('[data-activity]'))return});
- $('board').addEventListener('click',e=>{const block=e.target.closest('[data-activity]');if(block&&e.shiftKey){const id=block.dataset.activity,dayId=block.dataset.day;const day=activePlan().days.find(d=>d.id===dayId);if(!day)return;if(selected.has(id))selected.delete(id);else{const currentIds=new Set(day.activities.map(a=>a.id));for(const old of selected)if(!currentIds.has(old))selected.delete(old);selected.add(id)}renderSelection()}});
+
  $('exportBtn').onclick=exportImage;$('undoBtn').onclick=undo;
 }
 bind();load();
