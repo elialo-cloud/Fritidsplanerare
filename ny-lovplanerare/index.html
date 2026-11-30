@@ -31,7 +31,7 @@ main{max-width:1700px;margin:auto;padding:28px clamp(14px,3vw,40px) 60px}.toplin
 <script>
 (function(){
 'use strict';
-const START=8,END=18,SLOT=36,KEY='lovplanerare-v4';
+const START=8,END=18,SLOT=36,KEY='lovplanerare-v3';
 const $=id=>document.getElementById(id);
 const defaults=[['🎨','Pyssel','green'],['⚽','Fotboll','orange'],['🌲','Skogen','green'],['🎲','Sällskapsspel','gray'],['🏃','Hinderbana','orange'],['🎬','Film','pink'],['📚','Högläsning','blue'],['🧁','Bakning','orange'],['🎵','Dans & musik','purple'],['🍎','Lunch','blue'],['🥪','Mellis','orange'],['☀️','Fri lek','green']];
 const colors={green:['#e8f3e9','#cfe4d2','#315e3b'],blue:['#e8f0ff','#d1e0fb','#315a91'],orange:['#fff1df','#f2dfc1','#86551b'],purple:['#f1eafa','#e2d4f0','#704a8d'],pink:['#fbeaec','#f0d6db','#934d59'],gray:['#edf1ef','#dce3df','#526158']};
@@ -39,12 +39,12 @@ const uid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now().toString(36
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mins=t=>{const [h,m]=String(t||'08:00').split(':').map(Number);return h*60+m};
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});
+const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});\nconst dateISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let state,planId,editRef=null,drag=null,saveTimer=null,history=[],selected=new Set(),toastTimer;
 function freshState(){
  const today=new Date(),day=today.getDay(),monday=new Date(today);
  monday.setDate(today.getDate()+(day===0?1:1-day));
- const days=Array.from({length:5},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return{id:uid(),date:d.toISOString().slice(0,10),activities:[]}});
+ const days=Array.from({length:5},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return{id:uid(),date:dateISO(d),activities:[]}});
  const p={id:uid(),name:'Jullov 2026/2027',period:'',counts:{f:'',a12:'',a36:''},days};
  return{plans:[p],activities:defaults.map(([emoji,name,color])=>({id:uid(),emoji,name,color})),selected:p.id};
 }
@@ -106,7 +106,7 @@ function saveModal(){
 function addDay(){
  const p=activePlan();let next=new Date();
  if(p.days.length){next=new Date(p.days.map(d=>d.date).sort().at(-1)+'T12:00:00');next.setDate(next.getDate()+1)}
- const suggested=next.toISOString().slice(0,10),date=prompt('Datum (ÅÅÅÅ-MM-DD):',suggested);if(!date)return;
+ const suggested=dateISO(next),date=prompt('Datum (ÅÅÅÅ-MM-DD):',suggested);if(!date)return;
  if(!validDate(date)){alert('Ange ett giltigt datum som ÅÅÅÅ-MM-DD.');return}
  if(p.days.some(d=>d.date===date)){alert('Det finns redan en dag med det datumet.');return}
  snapshot();p.days.push({id:uid(),date,activities:[]});save();renderBoard();
@@ -115,7 +115,7 @@ function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new
 function removeDay(id){if(!confirm('Ta bort dagen och alla dess aktiviteter?'))return;snapshot();activePlan().days=activePlan().days.filter(d=>d.id!==id);save();renderBoard()}
 function copyDay(id){
  const p=activePlan(),source=p.days.find(d=>d.id===id);if(!source)return;
- const d=new Date(source.date+'T12:00:00');d.setDate(d.getDate()+1);const date=prompt('Datum för kopian (ÅÅÅÅ-MM-DD):',d.toISOString().slice(0,10));if(!date)return;
+ const d=new Date(source.date+'T12:00:00');d.setDate(d.getDate()+1);const date=prompt('Datum för kopian (ÅÅÅÅ-MM-DD):',dateISO(d));if(!date)return;
  if(!validDate(date)){alert('Ange ett giltigt datum som ÅÅÅÅ-MM-DD.');return}
  if(p.days.some(x=>x.date===date)){alert('Det finns redan en dag med det datumet.');return}
  snapshot();p.days.push({id:uid(),date,activities:source.activities.map(a=>({...a,id:uid()}))});save();renderBoard();
