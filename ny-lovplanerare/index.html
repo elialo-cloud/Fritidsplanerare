@@ -39,7 +39,8 @@ const uid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now().toString(36
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mins=t=>{const [h,m]=String(t||'08:00').split(':').map(Number);return h*60+m};
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});\nconst dateISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});
+const dateISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let state,planId,editRef=null,drag=null,saveTimer=null,history=[],selected=new Set(),toastTimer;
 function freshState(){
  const today=new Date(),day=today.getDay(),monday=new Date(today);
