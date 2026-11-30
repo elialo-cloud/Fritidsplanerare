@@ -33,12 +33,48 @@ main{max-width:1600px;margin:auto;padding:26px 22px 60px}.topline{display:flex;a
 .overlay{position:fixed;inset:0;background:#14291f88;z-index:50;display:none;place-items:center;padding:18px}.overlay.open{display:grid}.dialog{width:min(460px,100%);background:#fff;border-radius:17px;padding:21px;box-shadow:0 20px 70px #0003}.dialog h2{margin:0 0 15px;font-size:19px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid label{font-size:11px;font-weight:800;color:#718075;display:flex;flex-direction:column;gap:5px}.form-grid .wide{grid-column:1/-1}.form-grid input,.form-grid select,.form-grid textarea{width:100%;font-size:13px}.form-grid textarea{min-height:75px;resize:vertical}.dialog-actions{display:flex;gap:8px;justify-content:space-between;margin-top:16px}.right-actions{display:flex;gap:8px;margin-left:auto}
 .drag-ghost{position:fixed;z-index:100;pointer-events:none;padding:9px 12px;border-radius:9px;background:#183d32;color:#fff;font-size:12px;font-weight:850;box-shadow:0 8px 25px #0003;opacity:.95}
 @media(max-width:700px){main{padding:18px 12px 40px}.topline{display:block}.topline h1{font-size:26px}.topline .actions{margin-top:13px}.planbar{flex-wrap:wrap}.planbar select{flex:1;min-width:170px}.meta{gap:7px}.meta input{width:105px}.palette{flex-wrap:nowrap;overflow-x:auto}.tool{flex:0 0 auto}.day-col{width:205px;flex-basis:205px}.time-axis{width:56px;flex-basis:56px}}
+
+/* Visuell omarbetning */
+:root{font-family:Inter,"Aptos",ui-sans-serif,system-ui,sans-serif;color:#202b27;background:#f3f1eb;--green:#234b3b;--line:#e6e5de;--slot:36px}
+body{background:radial-gradient(ellipse at 12% 0%,#e7eee6 0,transparent 35%),#f5f3ed}
+header{height:70px;padding:0 clamp(16px,4vw,58px);background:#203f34;box-shadow:none}
+.brand{font-size:19px;letter-spacing:-.7px}.brand span{color:#c1d5c7}
+main{max-width:1700px;padding:38px clamp(14px,3vw,42px) 70px}
+.topline{align-items:center;margin-bottom:26px}.eyebrow{color:#668271;letter-spacing:2px;font-size:10px}
+.topline h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.8px;font-weight:850;color:#21392f}
+.topline p{font-size:14px;color:#77847b}
+.btn{border-radius:11px;padding:11px 15px;border-color:#d9dfd7;box-shadow:0 1px 2px #1c33230a;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 15px #1c332313}
+.btn.primary{background:#234b3b;border-color:#234b3b}
+.planbar{background:#fff;border:1px solid #e6e8e1;border-radius:15px;padding:12px;margin-bottom:15px;box-shadow:0 4px 18px #253a2d08}
+.planbar select{border:0;background:#f5f7f3;min-height:40px}
+.meta{background:#fff;border:1px solid #e6e8e1;border-radius:15px;padding:14px;margin-bottom:27px;box-shadow:0 4px 18px #253a2d08}
+.meta label{font-size:9px;letter-spacing:1px;color:#849087}.meta input{border-color:#e4e9e2;border-radius:9px;width:145px}
+.section-title{margin:25px 2px 11px}.section-title h2{font-size:16px;letter-spacing:-.3px}.section-title p{font-size:12px}
+.palette{background:#e8ede6;border:1px solid #dfe7dd;border-radius:15px;padding:13px;margin-bottom:25px;gap:9px}
+.tool{border-radius:11px;padding:10px 13px;border-color:#e2e8e0;box-shadow:0 2px 5px #1c332308;font-size:12px}
+.tool:hover{border-color:#a9c2ad;box-shadow:0 5px 12px #1c332311}
+.board-shell{border:1px solid #e1e5de;border-radius:17px;padding-bottom:10px;box-shadow:0 10px 35px #23392d0c;background:#fff}
+.day-col{width:245px;flex-basis:245px}
+.time-axis{width:72px;flex-basis:72px;background:#fbfcfa}
+.day-head{height:60px;padding:11px 12px;background:#fbfcfa}
+.day-head .date{font-size:13px;color:#2c4637}
+.day-head .sub{font-size:10px}
+.day-grid{background-color:#fff}
+.activity{border-radius:9px;padding:7px 9px;box-shadow:0 2px 6px #26392b0b;transition:box-shadow .12s,filter .12s}
+.activity:hover{box-shadow:0 5px 14px #26392b1a;filter:saturate(1.05)}
+.activity .name{font-size:12px}.activity .time{font-size:10px}
+.help{font-size:12px;margin-top:14px}
+.dialog{border-radius:20px;padding:24px}
+@media(max-width:700px){main{padding-top:24px}.topline h1{font-size:30px}.planbar{border-radius:13px}.day-col{width:220px;flex-basis:220px}.time-axis{width:58px;flex-basis:58px}}
+@media print{header,.topline .actions,.planbar,.meta,.palette,.section-title,.help{display:none!important}body,main{background:white;padding:0}.board-shell{border:0;box-shadow:none}}
+
 </style>
 </head>
 <body>
 <header><div class="brand">Fritids<span>planeraren</span></div><div id="saveState" class="save-state">Ansluter…</div></header>
 <main>
- <div class="topline"><div><p class="eyebrow">GEMENSAM PLANERING</p><h1 id="heading">Lovplanering</h1><p>Planera barnens aktiviteter över dagen – dra blocken till rätt tid och dag.</p></div><div class="actions"><button class="btn" id="exportBtn">Ladda ner bild</button><button class="btn primary" id="newPlanBtn">＋ Ny lovplan</button></div></div>
+ <div class="topline"><div><p class="eyebrow">GEMENSAM PLANERING</p><h1 id="heading">Lovplanering</h1><p>Planera barnens aktiviteter över dagen – dra blocken till rätt tid och dag.</p></div><div class="actions"><button class="btn" id="exportBtn">↓ Spara som bild</button><button class="btn primary" id="newPlanBtn">＋ Ny lovplan</button></div></div>
  <div class="planbar"><select id="planSelect" aria-label="Välj lovplan"></select><button class="btn" id="renamePlanBtn">Byt namn</button><button class="btn" id="addDayBtn">＋ Lägg till dag</button></div>
  <div class="meta"><label>Lovperiod<input id="period" placeholder="Ex. 22 dec – 7 jan"></label><label>F-klass<input id="countF" type="number" min="0" placeholder="Antal barn"></label><label>Åk 1–2<input id="count12" type="number" min="0" placeholder="Antal barn"></label><label>Åk 3–6<input id="count36" type="number" min="0" placeholder="Antal barn"></label></div>
  <div class="section-title"><div><h2>Aktiviteter att lägga in</h2><p>Dra ett aktivitetskort till valfri dag och starttid.</p></div><button class="btn" id="customActivityBtn">＋ Egen aktivitet</button></div>
@@ -54,6 +90,7 @@ main{max-width:1600px;margin:auto;padding:26px 22px 60px}.topline{display:flex;a
 <label>Färg<select id="fColor"><option value="green">Grön</option><option value="blue">Blå</option><option value="orange">Orange</option><option value="purple">Lila</option><option value="pink">Rosa</option><option value="gray">Grå</option></select></label>
 <label class="wide">Beskrivning<textarea id="fDesc"></textarea></label>
 </div><div class="dialog-actions"><button class="btn" id="deleteBtn">Ta bort</button><div class="right-actions"><button class="btn" id="cancelBtn">Avbryt</button><button class="btn primary" id="saveBtn">Spara</button></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -90,8 +127,19 @@ function moveGhost(x,y){if(drag?.ghost){drag.ghost.style.left=(x+12)+'px';drag.g
 function pointerMove(e){if(!drag||e.pointerId!==drag.pointerId)return;if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>5)drag.moved=true;if(!drag.moved)return;moveGhost(e.clientX,e.clientY);document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));const hit=document.elementFromPoint(e.clientX,e.clientY);const grid=hit?.closest('.day-grid');if(grid){grid.classList.add('drop-target');drag.targetGrid=grid}else drag.targetGrid=null}
 function pointerUp(e){if(!drag||e.pointerId!==drag.pointerId)return;const current=drag;const hit=document.elementFromPoint(e.clientX,e.clientY);const grid=hit?.closest('.day-grid');document.querySelectorAll('.moving,.drop-target').forEach(x=>x.classList.remove('moving','drop-target'));current.ghost?.remove();drag=null;if(!current.moved){if(current.kind==='activity')openModal(current.sourceDay,current.id);return}if(!grid)return;const dayId=grid.dataset.grid;const start=slotAt(grid,e.clientY-(current.kind==='activity'?current.offsetY:0));const p=plan(),target=p.days.find(d=>d.id===dayId);if(!target)return;let activity;if(current.kind==='palette'){const t=current.template;activity={id:uid(),name:t.name,emoji:t.emoji||'✦',color:t.color||'green',start:clock(start),end:clock(Math.min(END*60,start+60)),group:'Alla',description:''};target.activities.push(activity)}else{const source=p.days.find(d=>d.id===current.sourceDay);activity=source?.activities.find(a=>a.id===current.id);if(!activity)return;const duration=Math.max(30,mins(activity.end)-mins(activity.start));source.activities=source.activities.filter(a=>a.id!==current.id);const bounded=Math.min(start,END*60-duration);activity.start=clock(bounded);activity.end=clock(bounded+duration);target.activities.push(activity)}save();renderBoard()}
 function pointerCancel(){if(!drag)return;drag.ghost?.remove();document.querySelectorAll('.moving,.drop-target').forEach(x=>x.classList.remove('moving','drop-target'));drag=null}
+
+async function exportImage(){
+ const button=$('exportBtn');if(typeof window.html2canvas!=='function'){alert('Bildexporten kunde inte laddas. Kontrollera internetanslutningen och försök igen.');return}
+ button.disabled=true;button.textContent='Skapar bild…';
+ const p=plan(),wrap=document.createElement('div');wrap.style.cssText='position:fixed;left:-100000px;top:0;padding:34px;background:#fff;color:#20372d;font-family:Arial,sans-serif;width:max-content;z-index:-1';
+ const title=document.createElement('div');title.style.cssText='font-size:28px;font-weight:800;margin-bottom:8px';title.textContent=p.name;
+ const info=document.createElement('div');info.style.cssText='font-size:13px;color:#637368;margin-bottom:22px';info.textContent=[p.period||'',p.counts?.f?'F-klass: '+p.counts.f:'',p.counts?.a12?'Åk 1–2: '+p.counts.a12:'',p.counts?.a36?'Åk 3–6: '+p.counts.a36:''].filter(Boolean).join('     ·     ');
+ const board=$('board').cloneNode(true);board.style.width='max-content';board.style.minWidth='max-content';board.style.background='#fff';wrap.append(title,info,board);document.body.appendChild(wrap);
+ try{const canvas=await html2canvas(wrap,{backgroundColor:'#ffffff',scale:2,useCORS:true,width:wrap.scrollWidth,height:wrap.scrollHeight,windowWidth:Math.max(window.innerWidth,wrap.scrollWidth)});const a=document.createElement('a');a.download=(p.name||'lovschema').toLowerCase().replace(/[^a-z0-9åäö-]+/gi,'-')+'.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){console.error(e);alert('Kunde inte skapa bilden. Försök igen.')}finally{wrap.remove();button.disabled=false;button.textContent='↓ Spara som bild'}
+}
+
 function bind(){document.addEventListener('pointerdown',e=>{const tool=e.target.closest('[data-palette]');if(tool){const t=state.activities.find(a=>a.id===tool.dataset.palette);if(t)startDrag(e,'palette',t.id,t);return}const block=e.target.closest('[data-activity]');if(block)startDrag(e,'activity',block.dataset.activity,null)});window.addEventListener('pointermove',pointerMove);window.addEventListener('pointerup',pointerUp);window.addEventListener('pointercancel',pointerCancel);
-$('planSelect').addEventListener('change',e=>{planId=e.target.value;state.selected=planId;save();render()});$('newPlanBtn').onclick=createPlan;$('renamePlanBtn').onclick=renamePlan;$('addDayBtn').onclick=addDay;$('customActivityBtn').onclick=addPaletteActivity;$('saveBtn').onclick=saveModal;$('cancelBtn').onclick=closeModal;$('deleteBtn').onclick=()=>{if(!editRef?.activityId)return;const d=plan().days.find(x=>x.id===editRef.dayId);d.activities=d.activities.filter(a=>a.id!==editRef.activityId);closeModal();save();renderBoard()};$('modal').addEventListener('pointerdown',e=>{if(e.target===$('modal'))closeModal()});$('period').onchange=e=>{plan().period=e.target.value;save()};[['countF','f'],['count12','a12'],['count36','a36']].forEach(([id,key])=>$(id).onchange=e=>{plan().counts[key]=e.target.value;save()});$('board').addEventListener('click',e=>{const b=e.target.closest('[data-day-action]');if(!b)return;const col=b.closest('[data-day]');if(b.dataset.dayAction==='copy')copyDay(col.dataset.day);if(b.dataset.dayAction==='remove')removeDay(col.dataset.day)});$('exportBtn').onclick=()=>window.print()}
+$('planSelect').addEventListener('change',e=>{planId=e.target.value;state.selected=planId;save();render()});$('newPlanBtn').onclick=createPlan;$('renamePlanBtn').onclick=renamePlan;$('addDayBtn').onclick=addDay;$('customActivityBtn').onclick=addPaletteActivity;$('saveBtn').onclick=saveModal;$('cancelBtn').onclick=closeModal;$('deleteBtn').onclick=()=>{if(!editRef?.activityId)return;const d=plan().days.find(x=>x.id===editRef.dayId);d.activities=d.activities.filter(a=>a.id!==editRef.activityId);closeModal();save();renderBoard()};$('modal').addEventListener('pointerdown',e=>{if(e.target===$('modal'))closeModal()});$('period').onchange=e=>{plan().period=e.target.value;save()};[['countF','f'],['count12','a12'],['count36','a36']].forEach(([id,key])=>$(id).onchange=e=>{plan().counts[key]=e.target.value;save()});$('board').addEventListener('click',e=>{const b=e.target.closest('[data-day-action]');if(!b)return;const col=b.closest('[data-day]');if(b.dataset.dayAction==='copy')copyDay(col.dataset.day);if(b.dataset.dayAction==='remove')removeDay(col.dataset.day)});$('exportBtn').onclick=exportImage}
 bind();load();
 })();
 </script>
