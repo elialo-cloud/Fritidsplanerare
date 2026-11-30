@@ -67,6 +67,7 @@
   function onUp(e){
     if(!drag|| (drag.pointerId!==undefined&&e.pointerId!==drag.pointerId))return;
     const current=drag,s=scheduleEl(),r=s?.getBoundingClientRect();
+    if(current.kind==='move'&&current.moved)suppressClick=true;
     const inside=!!r&&e.clientY>=r.top&&e.clientY<=r.bottom;
     if(inside){
       const start=getDrop(e.clientY,current.kind==='move'?current.grabOffset:0);
